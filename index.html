@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 15 Años - Fantasía Mágica</title>
+    <!-- Fuentes Elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --morado-oscuro: #120024;
+            --morado-magico: #2d004d;
+            --neon-lavanda: #bf5fff;
+            --oro-suave: #dfba73;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--morado-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, var(--morado-magico) 0%, var(--morado-oscuro) 100%);
+        }
+
+        /* Contenedor tipo celular (Landing Page) */
+        .wrapper {
+            max-width: 450px;
+            margin: 0 auto;
+            background: rgba(18, 0, 36, 0.85);
+            box-shadow: 0 0 30px rgba(191, 95, 255, 0.2);
+            min-height: 100vh;
+            padding-bottom: 50px;
+            border-left: 1px solid rgba(191, 95, 255, 0.1);
+            border-right: 1px solid rgba(191, 95, 255, 0.1);
+        }
+
+        header {
+            padding: 60px 20px;
+            background: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        .title-fantasy {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.5rem;
+            color: var(--oro-suave);
+            text-shadow: 2px 2px 10px rgba(223, 186, 115, 0.4);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--blanco);
+            text-shadow: 0 0 10px var(--neon-lavanda);
+        }
+
+        .sub-fecha {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            margin-top: 15px;
+            color: var(--neon-lavanda);
+            text-transform: uppercase;
+        }
+
+        /* Música Interactiva */
+        .music-control {
+            margin: 20px auto;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, var(--morado-magico), var(--neon-lavanda));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(191, 95, 255, 0.4);
+            transition: 0.3s;
+        }
+
+        /* Contador */
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(191, 95, 255, 0.2);
+            margin: 30px 20px;
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+
+        .time-block {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--oro-suave);
+        }
+
+        .time-block span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--blanco);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Secciones (Tarjetas) */
+        .card {
+            background: rgba(45, 0, 77, 0.4);
+            border: 1px solid rgba(191, 95, 255, 0.15);
+            margin: 25px 20px;
+            padding: 30px 20px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .card h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.2rem;
+            color: var(--oro-suave);
+            margin-bottom: 15px;
+        }
+
+        .btn-interact {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: 1px solid var(--neon-lavanda);
+            color: var(--blanco);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .btn-interact:hover {
+            background: var(--neon-lavanda);
+            box-shadow: 0 0 15px var(--neon-lavanda);
+            color: var(--morado-oscuro);
+        }
+
+        .btn-rsvp {
+            background: var(--oro-suave);
+            color: var(--morado-oscuro);
+            border: none;
+        }
+        .btn-rsvp:hover {
+            background: var(--blanco);
+            box-shadow: 0 0 15px var(--blanco);
+            color: var(--morado-oscuro);
+        }
+
+        footer {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemento de Audio (Cambia el link por tu canción favorita de Spotify/YouTube convertida a MP3 directo o un enlace público) -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="wrapper">
+        <header>
+            <p class="title-fantasy">Mis Quince Años</p>
+            <h1>ANDREANICOLE</h1>
+            <p class="sub-fecha">15 . Octubre . 2026</p>
+            
+            <!-- Botón de música obligatorio para navegadores móviles -->
+            <button class="music-control" id="music-btn" onclick="toggleMusic()">✨ Activar Música</button>
+        </header>
+
+        <!-- CUENTA REGRESIVA -->
+        <div class="countdown-container">
+            <p style="font-size: 0.85rem; letter-spacing: 2px; color: var(--oro-suave);">CUMPLIENDO EL SUEÑO EN:</p>
+            <div class="timer">
+                <div class="time-block" id="days">00<span>Días</span></div>
+                <div class="time-block" id="hours">00<span>Horas</span></div>
+                <div class="time-block" id="minutes">00<span>Min</span></div>
+                <div class="time-block" id="seconds">00<span>Seg</span></div>
+            </div>
+        </div>
+
+        <!-- REFECCIÓN / UBICACIÓN -->
+        <div class="card">
+            <h2>Gala y Recepción</h2>
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #ccc;">Te espero para celebrar en el Gran Palacio de Cristal a las 7:00 PM.</p>
+            <!-- REEMPLAZA EL LINK POR EL DE TU GOOGLE MAPS -->
+            <a href="https://maps.google.com" target="_blank" class="btn-interact">📍 VER UBICACIÓN</a>
+        </div>
+
+        <!-- CONFIRMACIÓN (RSVP) -->
+        <div class="card" style="background: rgba(191, 95, 255, 0.1);">
+            <h2>Confirmar Asistencia</h2>
+            <p style="font-size: 0.9rem; color: #eee; margin-bottom: 5px;">Por favor, confirma antes del 30 de Septiembre.</p>
+            <!-- REEMPLAZA EL TELÉFONO POR EL TUYO (Formato internacional sin el +) -->
+            <a href="https://wa.me/50766666666?text=Hola!%20Confirmo%20mi%20asistencia%20a%20los%2015%20de%20Andreanicole" target="_blank" class="btn-interact btn-rsvp">💌 CONFIRMAR POR WHATSAPP</a>
+        </div>
+
+        <footer>
+            <p>Hecho con ✨ para una noche mágica</p>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT: Lógica de música y Cuenta Regresiva -->
+    <script>
+        // Control de Música
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('music-btn');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "🎵 Pausar Música";
+            } else {
+                music.pause();
+                btn.innerHTML = "✨ Activar Música";
+            }
+        }
+
+        // Cuenta Regresiva Dinámica (Pon aquí la fecha de la fiesta)
+        const countdownDate = new Date("Oct 15, 2026 19:00:00").getTime();
+
+        const updateTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(updateTimer);
+                document.querySelector(".timer").innerHTML = "¡Llegó el día mágico!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
